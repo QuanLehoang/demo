@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday 🎂</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/qvjz8QFW/Logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <img src="https://i.pinimg.com/originals/ed/35/f8/ed35f861be81be2548e514085fb19385.gif" class="Nyan-Cat" id="nyan-cat" alt="Nyan Cat">
+    <img src="img/cloud.png" alt="Cloud 1" class="floating-cloud-1">
+    <img src="img/cloud.png" alt="Cloud 2" class="floating-cloud-2">
+    <img src="img/cloud.png" alt="Cloud 3" class="floating-cloud-3">
+    <div class="key-button" onclick="showRandomMessage(event)">
+        <div id="password-screen" class="password-screen">
+            <div class="password-content">
+                <img src="https://i.pinimg.com/originals/8c/d0/61/8cd061f25177d38be9719798c5127a9f.gif" alt="Cute GIF" class="pass-gif" />
+                <div class="pass-right-side">
+                    <p class="pass-label">Nhập Password</p>
+                    <div class="pass-input-wrapper">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="keypad">
+                        <button class="key" data-value="1">1</button>
+                        <button class="key" data-value="2">2</button>
+                        <button class="key" data-value="3">3</button>
+                        <button class="key" data-value="4">4</button>
+                        <button class="key" data-value="5">5</button>
+                        <button class="key" data-value="6">6</button>
+                        <button class="key" data-value="7">7</button>
+                        <button class="key" data-value="8">8</button>
+                        <button class="key" data-value="9">9</button>
+                        <button class="key empty"></button>
+                        <button class="key" data-value="0">0</button>
+                        <button class="key delete" id="key-del">⌫</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-main">
+            <div class="time-box">
+                <div class="days-row">
+                    <span class="day-label">Chúng ta đã ở bên nhau được </span>
+                    <span id="love-days">0</span>
+                    <span class="day-label">Ngày <span class="heart">❤️</span></span>
+                </div>
+                <span id="love-hours" class="time-small">00:00:00</span>
+            </div>
+        </div>
+        <div id="music-menu-btn" class="music-circle-btn">
+
+            <div class="music-icon-inner">
+
+                <img src="img/iconmusic.png" alt="Music">
+
+            </div>
+
+        </div>
+
+        <div id="music-player-modal" class="music-player-modal">
+            <div class="player-card">
+                <span class="close-player" id="close-player">&times;</span>
+                <div class="player-header">
+                    <img src="img/dianhac.jpg" class="mini-disk rotating" id="menu-current-art">
+                    <div class="song-meta">
+                        <p>Đang phát nhạc...</p>
+                    </div>
+                </div>
+                <div class="song-list-scroll">
+                    <div class="song-item active" data-src="sound/NguoiCoThuong_DatKaa.mp3" data-title="Năm Tháng Không Quên" data-img="img/AnhThanhNien.jpg">
+                        <div class="song-thumb">01</div>
+                        <span>Người Có Thương</span>
+                    </div>
+                    <div class="song-item" data-src="sound/PhepMau_NguyenHung.mp3" data-title="Nhớ Mãi Chuyến Đi" data-img="img/PhepMau.jpg">
+                        <div class="song-thumb">02</div>
+                        <span>Phép Màu</span>
+                    </div>
+                    <div class="song-item" data-src="sound/AnhThanhNien_HuyR.mp3" data-title="Năm Tháng Không Quên" data-img="img/AnhThanhNien.jpg">
+                        <div class="song-thumb">03</div>
+                        <span>Anh Thanh niên</span>
+                    </div>
+                    <div class="song-item" data-src="sound/NguoiEmCoDo_Rum_XuanDinh.mp3" data-title="Năm Tháng Không Quên" data-img="img/NguoiEmCoDo.jpg">
+                        <div class="song-thumb">04</div>
+                        <span>Người Em Cố Đô</span>
+                    </div>
+                    <div class="song-item" data-src="sound/YeuDuocKhong_DucPhuc.mp3" data-title="Năm Tháng Không Quên" data-img="img/YeuDuocKhong.jpg">
+                        <div class="song-thumb">05</div>
+                        <span>Yêu Được Không</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="main-experience" style="display: none;">
+            <div class="container">
+                <div class="cake-container" id="cake-clickable">
+                </div>
+                <h1 class="instruction" id="instruction-text"></h1>
+            </div>
+
+            <div id="floating-elements" class="floating-elements"></div>
+        </div>
+
+        <div class="letter-container" id="letter-container">
+            <img src="asset/letter.png" alt="Letter" class="letter-img" />
+        </div>
+
+        <div class="message-modal" id="message-modal">
+            <div class="fireworks-container" id="fireworks-container"></div>
+            <div class="letter-paper">
+                <span class="close-btn" id="close-modal">&times;</span>
+                <h2>Gửi Bạn Thân! 🎂</h2>
+                <p>
+                    Chúc mừng sinh nhật mày nhé! 🎉 <br /><br /> Chúc mày tuổi mới luôn vui vẻ, hạnh phúc và gặt hái được thật nhiều thành công. Cảm ơn mày đã luôn là một người bạn tuyệt vời, luôn bên cạnh chia sẻ mọi buồn vui.
+                    <br /><br /> Mong rằng tình bạn của chúng mình sẽ luôn bền chặt như thế này mãi nhé! Hãy tận hưởng ngày đặc biệt này thật trọn vẹn nha!
+                    <br /><br /> Thương mày nhiều! ❤️
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" src="asset/sound/nhac.mp3" loop></audio>
+    <audio id="pop-sound" src="asset/sound/pop.mp3"></audio>
+    <audio id="candle-sound" src="asset/sound/candle.mp3"></audio>
+    <audio id="firework-sound" src="asset/sound/Firework.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

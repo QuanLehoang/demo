@@ -1,0 +1,991 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('./background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Outfit", sans-serif;
+    background: linear-gradient(135deg, #ffccf9 0%, #f3ccff 50%, #d0e1ff 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+    position: relative;
+}
+
+.password-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffccf9 0%, #f3ccff 50%, #d0e1ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.password-content {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 320px;
+    width: 92%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    gap: 8px;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.pass-right-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pass-gif {
+    width: 140px;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    transition: width 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .password-content {
+        flex-direction: row;
+        max-width: 700px;
+        padding: 40px;
+        gap: 40px;
+        max-height: none;
+    }
+    .pass-gif {
+        width: 280px;
+        margin-bottom: 0;
+    }
+    .pass-right-side {
+        flex: 1;
+    }
+}
+
+.pass-label {
+    color: #ff47a1;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(255, 105, 180, 0.1);
+}
+
+.pass-input-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border: 2.5px solid #ff47a1;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dot.active {
+    background: #ff47a1;
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(255, 71, 161, 0.5);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.key {
+    background: white;
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ff47a1;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .key {
+        width: 65px;
+        height: 65px;
+        font-size: 1.8rem;
+    }
+}
+
+.key:active {
+    transform: scale(0.9);
+    background: #fff0f7;
+}
+
+.key.delete {
+    font-size: 1.4rem;
+    background: #fff0f7;
+}
+
+.key.empty {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+    pointer-events: none;
+}
+
+.shake-content {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20%,
+    60% {
+        transform: translateX(-10px);
+    }
+    40%,
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.cake-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cake-img {
+    width: 500px;
+    max-width: 90vw;
+    height: auto;
+    filter: drop-shadow(0 15px 25px rgba(255, 105, 180, 0.4));
+    transition: width 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .cake-img {
+        width: 600px;
+    }
+}
+
+.candle-img {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8vw;
+    max-width: 40px;
+    min-width: 25px;
+    z-index: 2;
+    filter: drop-shadow(0 5px 10px rgba(255, 165, 0, 0.5));
+    transition: opacity 0.5s ease, transform 0.5s ease-out, top 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .candle-img {
+        top: 12%;
+    }
+}
+
+.candle-appearing {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    animation: dropInCandle 0.8s ease-out forwards;
+}
+
+@keyframes dropInCandle {
+    0% {
+        transform: translate(-50%, -150px);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-3deg) translateY(0);
+    }
+    to {
+        transform: rotate(3deg) translateY(-5px);
+    }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.instruction {
+    color: #ff47a1;
+    font-size: 1.2rem;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.bounce-up {
+    animation: bounceUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bounceUp {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+.cake-container {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.celebration-item {
+    position: absolute;
+    bottom: -150px;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+    animation: floatUpNoRotate 8s linear forwards;
+}
+
+.floating-emoji {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2.5rem;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    animation: floatUpNoRotate 6s ease-in forwards;
+}
+
+@keyframes floatUpNoRotate {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-125vh);
+        opacity: 0;
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* Hiệu ứng bức thư hiện ra và bay bồng bềnh */
+
+.letter-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    /* Bắt đầu từ nhỏ */
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Hiệu ứng bung ra */
+    z-index: 100;
+    cursor: pointer;
+    text-align: center;
+}
+
+.letter-container.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation: floating 3s ease-in-out infinite;
+    /* Hiệu ứng bay */
+}
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translate(-50%, -50%);
+    }
+    50% {
+        transform: translate(-50%, -60%);
+    }
+    /* Bay lên một chút */
+}
+
+.letter-img {
+    width: 180px;
+    /* Chỉnh kích thước theo ý bạn */
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+}
+
+.letter-container.show .letter-img {
+    animation-play-state: running;
+}
+
+.letter-text {
+    color: #ff47a1;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    background-color: aliceblue;
+    border-radius: 10px;
+    border: 2px solid #ff47a1;
+    padding: 5px;
+}
+
+.letter-container.show-text .letter-text {
+    opacity: 1;
+    transform: translateY(0);
+    animation: blinkText 1.5s ease-in-out infinite;
+}
+
+@keyframes floatingLetterCenter {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes blinkText {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+
+/* Đảm bảo modal hiện ra đúng cách và không bị đen */
+
+.message-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Nền hồng nhẹ thay vì đen */
+    display: none;
+    /* Dùng display none để tránh cản trở khi chưa mở */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    /* Ưu tiên cực cao */
+}
+
+.message-modal.show {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Nút X phải nằm trên cùng để ấn được */
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #ff47a1;
+    z-index: 10001;
+    /* Cao hơn cả pháo hoa */
+    padding: 10px;
+    /* Tăng vùng bấm cho dễ ấn */
+}
+
+
+/* Đảm bảo pháo hoa không che mất nút bấm */
+
+.fireworks-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Dòng này cực kỳ quan trọng: để click xuyên qua pháo hoa */
+    z-index: 10000;
+}
+
+.letter-paper {
+    background: #fdf5e6;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 6px double #d4a373;
+    transform: scale(0.8);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: "Outfit", sans-serif;
+    color: #5d4037;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+    .letter-paper {
+        width: 80%;
+        padding: 40px;
+        border: 8px double #d4a373;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+.message-modal.show .letter-paper {
+    transform: scale(1);
+}
+
+.letter-paper h2 {
+    text-align: center;
+    color: #ff47a1;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #8d6e63;
+}
+
+.fireworks-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.rocket {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(to top, transparent, #fff);
+    border-radius: 50% 50% 0 0;
+    filter: blur(0.5px);
+    animation: launch 1s ease-out forwards;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-explode 1.2s ease-out forwards;
+}
+
+@keyframes launch {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(calc(-1 * var(--target-height)));
+        opacity: 0;
+    }
+}
+
+@keyframes particle-explode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* Class này sẽ được thêm vào body bằng JS khi nhập đúng pass */
+
+body.show-background {
+    background-image: url('img/background.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed;
+    /* Giữ hình nền cố định khi cuộn */
+    animation: none !important;
+    /* Tắt hiệu ứng gradient cũ */
+}
+
+
+/* Đảm bảo nút nhạc (menu) luôn nổi lên trên hình nền */
+
+.minimal-music-control {
+    z-index: 9999;
+    display: flex !important;
+}
+
+
+/* Nền hồng có mây và trái tim */
+
+body.opened-letter {
+    background-color: #ffcce5 !important;
+    /* Màu hồng nền chính */
+    background-image: radial-gradient(circle at 20% 30%, #ffb3d9 5%, transparent 10%), radial-gradient(circle at 80% 70%, #ffb3d9 8%, transparent 15%);
+    animation: none !important;
+    overflow: hidden;
+}
+
+
+/* Hiệu ứng bức thư bay nhẹ nhàng */
+
+.letter-container.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatingLetter 3s ease-in-out infinite;
+}
+
+@keyframes floatingLetter {
+    0%,
+    100% {
+        transform: translate(-50%, -55%);
+    }
+    50% {
+        transform: translate(-50%, -45%);
+    }
+}
+
+
+/* Nút tròn Menu Nhạc góc phải */
+
+.music-circle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow: 0 4px 20px rgba(255, 71, 161, 0.3);
+    cursor: pointer;
+    z-index: 3500;
+    border: 2px solid #ff47a1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.music-circle-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+.music-icon-inner img {
+    width: 35px;
+    height: 35px;
+}
+
+
+/* Giao diện Modal Menu Nhạc (Bo góc trắng giống ảnh mẫu) */
+
+.music-player-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 4000;
+    backdrop-filter: blur(3px);
+}
+
+.player-card {
+    background: white;
+    width: 320px;
+    border-radius: 30px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.mini-disk {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #ff47a1;
+}
+
+.rotating {
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.song-item:hover {
+    background: #fff0f7;
+}
+
+.song-item.active {
+    background: #ff47a1;
+    color: white;
+}
+
+.song-thumb {
+    width: 30px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.paused-animation {
+    animation-play-state: paused !important;
+}
+
+.Nyan-Cat {
+    position: absolute;
+    bottom: 15%;
+    left: -200px;
+    width: 25vw;
+    max-width: 180px;
+    animation: Nyan-Cat 20s linear infinite;
+    z-index: 1;
+}
+
+.Nyan-Cat:hover {
+    cursor: pointer;
+}
+
+@keyframes Nyan-Cat {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(130vw);
+    }
+}
+
+.floating-cloud-1,
+.floating-cloud-2,
+.floating-cloud-3 {
+    position: absolute;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.floating-cloud-1 {
+    top: 10%;
+    left: -250px;
+    width: 20vw;
+    animation: floatCloud1 25s linear infinite;
+}
+
+.floating-cloud-2 {
+    top: 20%;
+    right: -300px;
+    width: 30vw;
+    animation: floatCloud2 35s linear infinite;
+    z-index: 2;
+}
+
+.floating-cloud-3 {
+    top: 40%;
+    left: -400px;
+    width: 25vw;
+    animation: floatCloud3 45s linear infinite;
+}
+
+@keyframes floatCloud1 {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(110vw);
+    }
+}
+
+@keyframes floatCloud2 {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-120vw);
+    }
+}
+
+@keyframes floatCloud3 {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(115vw);
+    }
+}
+
+
+/* Đưa toàn bộ nội dung chính lên phía trên */
+
+.container-main {
+    position: absolute;
+    top: 15%;
+    /* Khoảng cách từ trên đầu xuống (có thể chỉnh thành 10% nếu muốn cao hơn) */
+    left: 50%;
+    transform: translateX(-50%);
+    /* Căn giữa hoàn hảo theo chiều ngang */
+    text-align: center;
+    width: 100%;
+    z-index: 20;
+    /* Đảm bảo nằm dưới menu nhạc nhưng trên hình nền */
+    font-family: 'Dancing Script', cursive;
+}
+
+
+/* Chỉnh phông chữ và bố cục cho đồng hồ */
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#love-days {
+    font-size: 5rem;
+    /* Tăng kích thước số ngày cho nổi bật */
+    font-weight: 800;
+    color: #e479cd;
+    margin: 0;
+    line-height: 1;
+}
+
+.time-box p {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    /* Giãn chữ nhìn cho chuyên nghiệp */
+    margin: 10px 0;
+    color: #555;
+}
+
+#love-hours {
+    font-size: 1.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    /* Font kiểu điện tử hoặc đơn cách */
+    color: #666;
+    background: rgba(255, 255, 255, 0.2);
+    /* Nền mờ nhẹ */
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+
+/* Bức thư sẽ nằm ngay bên dưới đồng hồ */
+
+#letter-container {
+    margin-top: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#letter-container:hover {
+    transform: scale(1.1);
+    /* Hiệu ứng phóng to nhẹ khi di chuột vào */
+}
+
+
+/* Khối chứa số và chữ ngày */
+
+.days-row {
+    display: flex;
+    align-items: baseline;
+    /* Căn cho chân chữ và chân số bằng nhau */
+    justify-content: center;
+    gap: 15px;
+    /* Khoảng cách giữa số và chữ Ngày */
+    margin-bottom: 5px;
+}
+
+
+/* Chữ "Ngày" nhỏ hơn và mảnh hơn đặt bên cạnh */
+
+.day-label {
+    font-size: 3rem;
+    font-weight: 400;
+    color: #e697e6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+/* Đồng hồ giờ phút giây phía dưới */
+
+#love-hours {
+    font-size: 1.5rem;
+    color: #e491dd;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+.heart {
+    font-size: 1.5em;
+    color: #e75480;
+    margin: 0 20px;
+    align-self: flex-start;
+    /* Giúp trái tim căn thẳng hàng với avatar */
+    margin-top: 30px;
+    /* Đẩy trái tim xuống một chút cho cân đối */
+    animation: pulse 2.5s infinite;
+    margin-left: -5px;
+    display: inline-block;
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: translateY(-2px) scale(1);
+    }
+    50% {
+        transform: translateY(-2px) scale(1.1);
+    }
+    100% {
+        transform: translateY(-2px) scale(1);
+    }
+}
